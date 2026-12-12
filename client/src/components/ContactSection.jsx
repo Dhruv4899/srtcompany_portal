@@ -6,7 +6,7 @@ import {
   MessageCircle,
   Download,
 } from "lucide-react";
-import { company, contacts, credentials } from "../data/content";
+import { company, contacts, credentials, emailList } from "../data/content";
 import { waLink } from "../utils/whatsapp";
 import { mailLink } from "../utils/mail";
 import Reveal from "./Reveal";
@@ -74,14 +74,18 @@ export default function ContactSection() {
               </InfoRow>
 
               <InfoRow icon={Mail} label="Email">
-                {company.emails.map((e) => (
-                  <a
-                    key={e}
-                    href={`mailto:${e}`}
-                    className="block hover:text-blue-700"
-                  >
-                    {e}
-                  </a>
+                {emailList.map((m) => (
+                  <div key={m.email} className="mt-2 first:mt-0">
+                    <a
+                      href={`mailto:${m.email}`}
+                      className="block hover:text-blue-700"
+                    >
+                      {m.email}
+                    </a>
+                    <span className="block text-sm font-normal text-slate-500">
+                      {m.label}
+                    </span>
+                  </div>
                 ))}
               </InfoRow>
 
