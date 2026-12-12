@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Phone } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
 import { team } from "../data/content";
 import Reveal from "./Reveal";
+import { gmailLink } from "../utils/mail";
 
 const initial = (name) => name.replace(/^(Mr|Ms|Mrs)\.?\s+/, "")[0];
 
@@ -51,6 +52,16 @@ function TeamCard({ m }) {
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700 hover:bg-blue-100"
           >
             <Phone size={14} /> {m.phone}
+          </a>
+        )}
+        {m.email && (
+          <a
+            href={gmailLink(m.email)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 flex items-center justify-center gap-2 break-all text-sm font-medium text-slate-600 hover:text-blue-700"
+          >
+            <Mail size={14} className="shrink-0" /> {m.email}
           </a>
         )}
       </div>
