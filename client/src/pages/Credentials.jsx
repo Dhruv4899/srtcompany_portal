@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { company, contacts, credentials } from "../data/content";
+import { company, contacts, credentials, emailList } from "../data/content";
 import Reveal from "../components/Reveal";
 import { mailLink, gmailLink } from "../utils/mail";
 import Seo from "../components/Seo";
@@ -237,15 +237,17 @@ export default function Credentials() {
               <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Email
               </p>
-              {company.emails.map((e) => (
-                <a
-                  key={e}
-                  href={gmailLink(e)}
-                  target="_blank" rel="noopener noreferrer"
-                  className="mt-1 block break-words font-medium text-slate-800 hover:text-blue-700"
-                >
-                  {e}
-                </a>
+              {emailList.map((m) => (
+                <div key={m.email} className="mt-2 first:mt-1">
+                  <a
+                    href={gmailLink(m.email)}
+                    target="_blank" rel="noopener noreferrer"
+                    className="block break-words font-medium text-slate-800 hover:text-blue-700"
+                  >
+                    {m.email}
+                  </a>
+                  <span className="block text-sm text-slate-500">{m.label}</span>
+                </div>
               ))}
             </div>
           </div>
