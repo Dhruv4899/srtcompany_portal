@@ -55,7 +55,13 @@ export default function AboutSection() {
         <Reveal className="h-full">
           <div className="relative mx-auto h-[26rem] w-full max-w-md overflow-hidden rounded-3xl shadow-xl sm:h-[32rem] lg:h-full lg:min-h-[34rem] lg:max-w-none">
             <img
-              src="/images/hero/wind-solar.jpg"
+              src="/images/hero/wind-solar-800.webp"
+              srcSet="/images/hero/wind-solar-800.webp 800w, /images/hero/wind-solar-1600.webp 1600w"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              width="1600"
+              height="1066"
+              loading="lazy"
+              decoding="async"
               alt="Renewable energy project site"
               className="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"
             />
