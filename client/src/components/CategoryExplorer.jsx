@@ -29,7 +29,7 @@ export default function CategoryExplorer({ initialCategory }) {
         </div>
       </div>
 
-      <section className="mx-auto grid max-w-[88rem] gap-6 px-4 py-8 lg:grid-cols-[17rem_1fr]">
+      <section className="mx-auto grid max-w-[88rem] grid-cols-1 gap-6 px-4 py-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
         {/* Desktop: sticky category list with thumbnails */}
         <aside className="hidden lg:block">
           <nav
@@ -65,7 +65,7 @@ export default function CategoryExplorer({ initialCategory }) {
           </nav>
         </aside>
 
-        <div>
+        <div className="min-w-0">
           {/* Mobile: scrolling pills with thumbnail */}
           <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 lg:hidden">
             {categories.map((c) => (
