@@ -12,7 +12,8 @@ export const company = {
   phone: "+91 9311764338",
   // WhatsApp number: include the country code, with no "+" or spaces. Currently the same as the company phone.
   whatsapp: "919311764338",
-  emails: ["srtquotation6@gmail.com", "srtsent@gmail.com"],
+  // emails[0] = main enquiry/RFQ address: "Request Quote" buttons ka draft isi par khulta hai.
+  emails: ["inquiries@srtcompany.in"],
   // About section me "States supplied" ka number. Sahi (asli) number yahan daalein.
   statesServed: 20,
 };
@@ -20,8 +21,22 @@ export const company = {
 // Contact section me dikhne wale contact persons (naam + phone).
 // Naya person add karne ke liye bas ek line aur jodein.
 export const contacts = [
-  { name: "Ms. Kavita Mahapatra", phone: "+91 9311764338" },
-  { name: "Ms. Priyanka Tatawath", phone: "+91 9818872619" },
+  {
+    name: "Ms. Kavita Mahapatra",
+    phone: "+91 9311764338",
+    email: "sales1@srtcompany.in",
+  },
+  {
+    name: "Ms. Priyanka Tatawath",
+    phone: "+91 9818872619",
+    email: "sales2@srtcompany.in",
+  },
+];
+
+// Website par dikhne wali saari email addresses (naam ke saath). Footer, Contact aur Credentials page yahi list use karte hain.
+export const emailList = [
+  { email: company.emails[0], label: "Quotations & enquiries" },
+  ...contacts.filter((c) => c.email).map((c) => ({ email: c.email, label: c.name })),
 ];
 
 export const team = [
@@ -34,12 +49,14 @@ export const team = [
     name: "Ms. Kavita Mahapatra",
     role: "Sourcing Department",
     phone: "+91 9311764338",
+    email: "sales1@srtcompany.in",
     photo: "/images/team/kavita.jpg", // file: client/public/images/team/kavita.jpg
   },
   {
     name: "Ms. Priyanka Tatawath",
     role: "Sourcing Department",
     phone: "+91 9818872619",
+    email: "sales2@srtcompany.in",
     photo: "/images/team/priyanka.jpg", // file: client/public/images/team/priyanka.jpg
   },
   {
