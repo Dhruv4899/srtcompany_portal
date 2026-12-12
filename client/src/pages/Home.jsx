@@ -24,7 +24,14 @@ import { mailLink } from "../utils/mail";
 import Seo from "../components/Seo";
 
 // Hero background images: public/images/hero/ me aur images daal kar yahan add karein
-const heroSlides = ["/images/hero/wind-solar.jpg"];
+// Har slide ke 3 versions: chhota (mobile), medium (tablet/laptop) aur bada (badi screen). Browser khud sahi wala chunta hai.
+const heroSlides = [
+  {
+    src: "/images/hero/wind-solar-1600.webp",
+    srcSet:
+      "/images/hero/wind-solar-800.webp 800w, /images/hero/wind-solar-1600.webp 1600w, /images/hero/wind-solar-2400.webp 2400w",
+  },
+];
 
 // "Why S.R.T. Company?" points shown in the hero (copy is positioning, not statistics)
 const whyPoints = [
@@ -69,15 +76,20 @@ export default function Home() {
       {/* ===== HERO: full screen ===== */}
       <section className="relative flex min-h-svh items-center overflow-hidden bg-slate-950 text-white">
         {/* Background slides (zyada images ho to crossfade hota hai) */}
-        {heroSlides.map((src, i) => (
+        {heroSlides.map((h, i) => (
           <div
-            key={src}
+            key={h.src}
             className={`absolute inset-0 transition-opacity duration-1000 ${i === slide ? "opacity-100" : "opacity-0"}`}
           >
             <img
-              src={src}
+              src={h.src}
+              srcSet={h.srcSet}
+              sizes="100vw"
+              width="1600"
+              height="1066"
               alt=""
-              fetchPriority="high"
+              fetchPriority={i === 0 ? "high" : "low"}
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
