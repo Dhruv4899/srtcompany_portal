@@ -22,7 +22,10 @@ const here =
   window.location.pathname.length > 1
     ? window.location.pathname.replace(/\/$/, "")
     : "/";
-if (el.dataset.path && el.dataset.path === here) {
+// ?category=... jaise query wale URL par bhi hydrate nahi karna: prerendered HTML hamesha default (pehli) category ka hota hai,
+// isliye mismatch (React error #418) aur flicker hota tha. Aise URL par seedha fresh render hota hai.
+const hasQuery = window.location.search.length > 0;
+if (!hasQuery && el.dataset.path && el.dataset.path === here) {
   hydrateRoot(el, app);
 } else {
   el.innerHTML = "";
