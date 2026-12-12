@@ -1,7 +1,7 @@
 import { gmailLink } from "../utils/mail";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, ArrowUpRight, MessageCircle } from "lucide-react";
-import { company, contacts } from "../data/content";
+import { company, contacts, emailList } from "../data/content";
 import { categories } from "../data/catalog";
 import { waLink } from "../utils/whatsapp";
 
@@ -99,11 +99,11 @@ export default function Footer() {
                 Chat on WhatsApp
               </a>
             </li>
-            {company.emails.map((e) => (
-              <li key={e} className="flex gap-3">
+            {emailList.map((m) => (
+              <li key={m.email} className="flex gap-3">
                 <Mail size={16} className="mt-0.5 shrink-0 text-blue-400" />{" "}
-                <a href={gmailLink(e)} target="_blank" rel="noopener noreferrer" className="break-all hover:text-white">
-                  {e}
+                <a href={gmailLink(m.email)} target="_blank" rel="noopener noreferrer" className="break-all hover:text-white">
+                  {m.email}
                 </a>
               </li>
             ))}
