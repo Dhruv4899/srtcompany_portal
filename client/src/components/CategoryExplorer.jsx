@@ -66,29 +66,52 @@ export default function CategoryExplorer({ initialCategory }) {
         </aside>
 
         <div className="min-w-0">
-          {/* Mobile: scrolling pills with thumbnail */}
-          <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 lg:hidden">
-            {categories.map((c) => (
-              <button
-                key={c.id}
-                onClick={() => setActive(c.id)}
-                className={`flex items-center gap-2 whitespace-nowrap rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-medium transition ${
-                  active === c.id
-                    ? "border-blue-700 bg-blue-700 text-white"
-                    : "bg-white text-slate-700 hover:border-blue-400"
-                }`}
-              >
-                <img
-                  src={c.thumb}
-                  alt=""
-                  loading="lazy"
-                  width="36"
-                  height="36"
-                  className="h-7 w-7 rounded-full object-cover"
-                />
-                {c.name}
-              </button>
-            ))}
+          {/* Mobile/tablet: category pills.
+              Phone: ek line me side-scroll (shrink-0 => naam pill ke andar hi rehta hai, bahar nahi nikalta).
+              Tablet: pills wrap hokar sab ek saath dikhte hain. */}
+          <div className="relative -mx-4 mb-6 lg:hidden">
+            <div
+              role="tablist"
+              aria-label="Product categories"
+              className="no-scrollbar flex snap-x gap-2 overflow-x-auto px-4 pb-2 md:flex-wrap md:overflow-visible"
+            >
+              {categories.map((c) => (
+                <button
+                  key={c.id}
+                  role="tab"
+                  aria-selected={active === c.id}
+                  onClick={(e) => {
+                    setActive(c.id);
+                    // Phone par chuni hui category screen ke beech me aa jaye
+                    e.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      inline: "center",
+                      block: "nearest",
+                    });
+                  }}
+                  className={`flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-medium transition ${
+                    active === c.id
+                      ? "border-blue-700 bg-blue-700 text-white shadow"
+                      : "bg-white text-slate-700 hover:border-blue-400"
+                  }`}
+                >
+                  <img
+                    src={c.thumb}
+                    alt=""
+                    loading="lazy"
+                    width="36"
+                    height="36"
+                    className="h-7 w-7 shrink-0 rounded-full object-cover"
+                  />
+                  {c.name}
+                </button>
+              ))}
+            </div>
+            {/* Right edge fade: batata hai ki aur categories scroll karne par milengi (sirf phone) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent md:hidden"
+            />
           </div>
 
           {/* key => category badalne par smooth fade-in dobara chalta hai */}
