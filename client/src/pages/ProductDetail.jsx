@@ -93,7 +93,7 @@ export default function ProductDetail() {
         <span className="font-medium text-slate-800">{item.name}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         {/* Image: poori category ki range (individual item ki alag photo nahi) */}
         <div className="overflow-hidden rounded-3xl border bg-white shadow-sm lg:sticky lg:top-24 lg:self-start">
           <div className="group overflow-hidden bg-slate-900">
@@ -118,7 +118,7 @@ export default function ProductDetail() {
         </div>
 
         {/* Details */}
-        <div>
+        <div className="min-w-0">
           <Link
             to={`/products?category=${category.id}`}
             className="text-xs font-semibold uppercase tracking-wider text-accent-600 hover:underline"
